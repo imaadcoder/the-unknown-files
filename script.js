@@ -27,7 +27,6 @@
     { part: 'PART E / THE FINAL MESSAGE', text: 'Write a message to Imaad that you would want him to keep, even if life becomes busy and things change.' },
     { part: 'THE FINAL HIGHLIGHT / JUST BETWEEN YOU', text: 'If you could let Imaad understand one thing about your experience that words have never quite explained, what would it be?', highlight: true }
   ];
-  const storageKeys = { completed: 'unknown-files-interview-complete-v1' };
   const $ = (selector, root) => (root || document).querySelector(selector);
   const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
   let supabaseClient;
@@ -193,7 +192,6 @@
         const { error } = await client.from('unknown_interview_responses').insert(payload);
         if (error) throw error;
       }
-      localStorage.setItem(storageKeys.completed, 'true');
       $('#reviewView').hidden = true;
       $('#completeView').hidden = false;
       replayTransition($('#completeView'));
@@ -205,16 +203,19 @@
     }
   }
 
+  function startAnotherStory() {
+    window.clearTimeout(saveTimer);
+    answers = new Array(questions.length).fill('');
+    currentQuestion = 0;
+    responseId = '';
+    savePromise = Promise.resolve();
+    setInterviewStatus('', false);
+    $('#sealStory').disabled = false;
+    paintQuestion();
+    $('#answerInput').focus();
+  }
+
   function setupInterview() {
-    if (localStorage.getItem(storageKeys.completed) === 'true') {
-      $('#questionView').hidden = true;
-      $('#reviewView').hidden = true;
-      $('#completeView').hidden = false;
-      $('#questionCounter').textContent = 'FILE 24 OF 24 / SEALED';
-      $('#partLabel').textContent = 'SUBMISSION ALREADY ARCHIVED';
-      $('#progressBar').style.width = '100%';
-      return;
-    }
     paintQuestion();
     $('#answerInput').addEventListener('input', (event) => {
       answers[currentQuestion] = event.target.value;
@@ -243,6 +244,7 @@
     });
     $('#editAnswers').addEventListener('click', () => { paintQuestion(); $('#answerInput').focus(); });
     $('#sealStory').addEventListener('click', submitInterview);
+    $('#writeAnotherStory').addEventListener('click', startAnotherStory);
     if (questions[currentQuestion].highlight) $('#questionText').classList.add('special-question');
   }
 
@@ -541,7 +543,7 @@
     setupOpening();
     setupNavigation();
     setupInterview();
-    if (localStorage.getItem(storageKeys.completed) !== 'true') restoreSecureDraft();
+    restoreSecureDraft();
     loadPublicContent();
   });
 })();
