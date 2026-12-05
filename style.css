@@ -188,6 +188,7 @@ button { color: inherit; }
 .review-entry p { margin: .55rem 0 0; color: #c7c4ce; white-space: pre-wrap; line-height: 1.65; }
 .review-entry p.is-skipped { color: #777481; font-style: italic; }
 .complete-view { min-height: 310px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.complete-view .solid-button { align-self: flex-start; margin-top: 1rem; }
 .complete-seal { position: absolute; top: 1rem; right: 0; border: 1px solid #9b84db; color: #c0b1ea; padding: .5rem .85rem; font: .59rem var(--mono); letter-spacing: .18em; transform: rotate(9deg); }
 .interview-privacy { text-align: center; color: #777481; margin: 1.5rem 0 0; font-size: .51rem; }
 .interview-privacy span { color: var(--violet-light); padding: 0 .6rem; }
