@@ -1,0 +1,52 @@
+THE UNKNOWN FILES — SEPARATE SUPABASE SETUP
+
+This site uses its own Supabase project, "the-unknown-files". It must not use
+the original friendship project's "sister website" URL, publishable key,
+database, authentication users, or storage.
+
+CONFIGURATION
+1. Create the separate Supabase project named "the-unknown-files".
+2. In this folder, edit supabase-config.js and set projectUrl and publishableKey
+   using values from only the new project:
+
+   window.UNKNOWN_FILES_SUPABASE_CONFIG = {
+     projectUrl: 'https://YOUR-NEW-PROJECT.supabase.co',
+     publishableKey: 'YOUR-NEW-PROJECT-PUBLISHABLE-KEY'
+   };
+
+   Do not copy credentials from the original project. Never put a service-role
+   key or secret key in this frontend file.
+3. Do not expect a connection until the new values are provided and tested.
+   The config deliberately starts blank.
+
+NEW PROJECT DATABASE AND AUTH
+1. Select the new "the-unknown-files" project in Supabase—not "sister website".
+2. In that new project only, open SQL Editor and run this folder's
+   supabase-setup.sql. It creates the six unknown_* tables, their RLS policies,
+   the secure submission function, and the unknown-files-media bucket. Do not
+   run this script in the original project.
+3. In the new project's Authentication settings, enable anonymous sign-ins for
+   private questionnaire drafts. Enable appropriate CAPTCHA/abuse protection.
+4. Create Imaad's separate admin user in the new project's Auth, then assign
+   app_metadata.role = "admin" through a trusted administrative process. Do
+   not use user-editable metadata for admin authorization.
+5. Serve the site over HTTPS (or localhost). Open designs.html, then sign in
+   to admin.html with the new project's Imaad account.
+6. Publish profiles, messages, photographs, and audio from the dashboard.
+
+SECURITY AND DATA BOUNDARIES
+- All six unknown_* tables, auth sessions, submitted interview answers, private
+  timeline entries, photographs, and audio belong in the new project only.
+- The site has its own config file and auth storage keys. It does not import or
+  read the original site's Supabase configuration.
+- Row Level Security is enabled. Submitted answers and the private timeline
+  are readable only by the new project's admin. Drafts are accessible only to
+  their anonymous-auth owner until submitted.
+- The media bucket is private. The public site requests short-lived signed URLs
+  only for published records. A "hidden" published photo is still public to
+  visitors who can access it; the Hidden Files control is not authorization.
+- If setup or connection checks fail, do not treat the new project as ready.
+
+LOCAL MEDIA DIRECTORIES
+The images/ and music/ folders are placeholders for organization. Real uploads
+are stored in the dedicated bucket in the new Supabase project.
