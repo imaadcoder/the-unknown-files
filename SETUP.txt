@@ -42,6 +42,8 @@ SECURITY AND DATA BOUNDARIES
 - Row Level Security is enabled. Submitted answers and the private timeline
   are readable only by the new project's admin. Drafts are accessible only to
   their anonymous-auth owner until submitted.
+- Zarka can submit more than once. Each sealed story is saved as a separate
+  submission, and the confirmation screen offers a "WRITE ANOTHER STORY" action.
 - The media bucket is private. The public site requests short-lived signed URLs
   only for published records. A "hidden" published photo is still public to
   visitors who can access it; the Hidden Files control is not authorization.
